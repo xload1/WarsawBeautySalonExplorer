@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    environment:
+      - 'POSTGRES_DB=salon_explorer'
+      - 'POSTGRES_PASSWORD=salon_password'
+      - 'POSTGRES_USER=salon_user'
+    ports:
+      - '5432:5432'

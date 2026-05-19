@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${salon.name}">Salon details</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div class="container">
+    <a class="back-link" th:href="@{/salons}">&larr; Back to list</a>
+
+    <h1 th:text="${salon.name}">Salon name</h1>
+
+    <p class="success" th:if="${saved}">
+        Changes saved.
+    </p>
+
+    <section class="details-summary">
+        <p>
+            <strong>Address:</strong>
+            <span th:text="${salon.address}">Address</span>
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            <span th:text="${salon.phone ?: 'Unknown'}">Phone</span>
+        </p>
+
+        <p>
+            <strong>Website:</strong>
+            <a th:if="${salon.website != null}"
+               th:href="${salon.website}"
+               th:text="${salon.website}"
+               target="_blank"
+               rel="noreferrer">
+                Website
+            </a>
+            <span th:if="${salon.website == null}">Unknown</span>
+        </p>
+
+        <p>
+            <strong>Google Maps:</strong>
+            <a th:if="${salon.googleMapsUri != null}"
+               th:href="${salon.googleMapsUri}"
+               target="_blank"
+               rel="noreferrer">
+                Open in Google Maps
+            </a>
+            <span th:if="${salon.googleMapsUri == null}">Unknown</span>
+        </p>
+    </section>
+
+    <form class="details-form"
+          method="post"
+          th:action="@{/salons/{id}(id=${salon.id})}"
+          th:object="${form}">
+
+        <label>
+            Name
+            <input type="text" th:field="*{name}">
+        </label>
+
+        <label>
+            Address
+            <input type="text" th:field="*{address}">
+        </label>
+
+        <label>
+            District
+            <input type="text" th:field="*{district}">
+        </label>
+
+        <label>
+            Phone
+            <input type="text" th:field="*{phone}">
+        </label>
+
+        <label>
+            Website / social media
+            <input type="text" th:field="*{website}">
+        </label>
+
+        <label>
+            Services, comma-separated
+            <textarea th:field="*{servicesText}"></textarea>
+        </label>
+
+        <label>
+            Price range
+            <input type="text" th:field="*{priceRange}">
+        </label>
+
+        <label>
+            Rating
+            <input type="number" min="0" max="5" step="0.1" th:field="*{rating}">
+        </label>
+
+        <label>
+            Review count
+            <input type="number" min="0" th:field="*{reviewCount}">
+        </label>
+
+        <button type="submit">Save changes</button>
+    </form>
+</div>
+</body>
+</html>

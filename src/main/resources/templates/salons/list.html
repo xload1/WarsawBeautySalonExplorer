@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warsaw Beauty Salon Explorer</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1>Warsaw Beauty Salon Explorer</h1>
+        <p>Browse beauty, hair and nail salons in Warsaw.</p>
+    </header>
+
+    <form class="filters" method="get" th:action="@{/salons}">
+        <input type="text"
+               name="search"
+               placeholder="Search by name or address"
+               th:value="${search}">
+
+        <input type="text"
+               name="district"
+               placeholder="District, e.g. Mokotow"
+               th:value="${district}">
+
+        <input type="text"
+               name="service"
+               placeholder="Service, e.g. manicure"
+               th:value="${service}">
+
+        <input type="number"
+               name="minRating"
+               min="0"
+               max="5"
+               step="0.1"
+               placeholder="Min rating"
+               th:value="${minRating}">
+
+        <button type="submit">Apply filters</button>
+    </form>
+
+    <p class="count">
+        Found salons: <strong th:text="${#lists.size(salons)}">0</strong>
+    </p>
+
+    <div class="salon-grid">
+        <a class="salon-card"
+           th:each="salon : ${salons}"
+           th:href="@{/salons/{id}(id=${salon.id})}">
+
+            <h2 th:text="${salon.name}">Salon name</h2>
+
+            <p>
+                <strong>District:</strong>
+                <span th:text="${salon.district}">District</span>
+            </p>
+
+            <p>
+                <strong>Rating:</strong>
+                <span th:if="${salon.rating != null}">
+                    <span th:text="${salon.rating}">4.7</span>
+                    (<span th:text="${salon.reviewCount ?: 0}">0</span> reviews)
+                </span>
+                <span th:if="${salon.rating == null}">No rating</span>
+            </p>
+
+            <p>
+                <strong>Price:</strong>
+                <span th:text="${salon.priceRange ?: 'Unknown'}">Unknown</span>
+            </p>
+        </a>
+    </div>
+</div>
+</body>
+</html>
